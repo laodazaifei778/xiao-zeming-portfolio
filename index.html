@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050509">
+  <style>html,body{background:#060609;color-scheme:dark}</style>
+  <title>肖泽铭 · 数字艺术作品集</title>
+  <link rel="preload" href="assets/six-screens.png" as="image">
+  <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="profile-card.css">
+  <link rel="stylesheet" href="interaction-gallery.css">
+  <link rel="stylesheet" href="sai-van.css">
+  <link rel="stylesheet" href="editing.css">
+  <link rel="stylesheet" href="model-wall.css">
+  <link rel="stylesheet" href="grading-stack.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="unity.css">
+  <link rel="stylesheet" href="finale.css">
+  <script defer src="grading-stack.js"></script>
+  <script defer src="profile-card.js"></script>
+  <script defer src="fracture.js"></script>
+  <script defer src="powder.js"></script>
+  <script defer src="tableau.js"></script>
+  <script defer src="opening.js"></script>
+  <script defer src="forms.js"></script>
+  <script defer src="covers.js"></script>
+  <script defer src="editing.js"></script>
+  <script defer src="page-input.js"></script>
+  <script defer src="sai-van.js"></script>
+  <script defer src="model-wall.js"></script>
+  <script defer src="interaction-gallery.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="unity.js"></script>
+  <script defer src="finale.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="swarm.js"></script>
+</head>
+<body>
+<main>
+  <section id="stage" data-sheet="1" data-phase="initial" aria-label="肖泽铭数字艺术作品集开场">
+    <div id="scene">
+      <img id="art" src="assets/six-screens.png" alt="肖泽铭的红棕卷发西装肖像，六块悬浮玻璃环绕人物，呈现数字艺术创作工具。" draggable="false" fetchpriority="high">
+      <div id="world" aria-hidden="true"></div>
+    </div>
+    <canvas id="glass" role="button" tabindex="0" aria-label="点击三次，逐步击碎玻璃。也可以按空格或回车。"></canvas>
+    <img id="hammer" src="assets/hammer.svg" alt="" draggable="false" aria-hidden="true">
+  </section>
+  <header class="masthead">
+    <nav aria-label="作品集导航" class="mast-nav">
+      <button type="button" class="nav-trigger categories-toggle" aria-controls="categories" aria-expanded="false" aria-label="作品分类">
+        <span class="menu-lines" aria-hidden="true"></span><span class="trigger-label">主界面</span>
+      </button>
+      <div id="categories" class="nav-list" aria-label="作品分类">
+        <button type="button" data-home data-page="1" aria-current="page">主界面</button>
+        <button type="button" data-page="4">Unity</button>
+        <button type="button" data-page="3">交互</button>
+        <button type="button" data-page="5">剪辑</button>
+        <button type="button" data-page="7">数字调色</button>
+        <button type="button" data-page="6">三维建模</button>
+        <button type="button" data-page="8">AI使用</button>
+      </div>
+      <h1 class="mast-title">
+        <button type="button" data-home data-page="1" aria-label="Digital Media Art · 主界面">
+          <img src="assets/digital-media-art.svg" alt="Digital Media Art" draggable="false">
+        </button>
+      </h1>
+      <button type="button" class="nav-trigger personal-toggle" aria-controls="personal" aria-expanded="false" aria-label="教育经历与个人介绍">
+        个人<span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="personal" id="personal">
+        <button type="button" data-page="2" data-focus="resume">教育经历</button>
+        <button type="button" data-page="2" data-focus="bio">个人介绍<span class="plus" aria-hidden="true"></span></button>
+      </div>
+    </nav>
+  </header>
+  <section id="profile" class="chapter" data-sheet="2" aria-label="教育经历和个人介绍" inert hidden>
+    <div class="spread biography">
+      <div class="portrait" data-rise>
+        <div class="profile-card">
+          <div class="pc-frame">
+            <figure class="pc-tile">
+              <div class="pc-holo" aria-hidden="true"></div>
+              <img class="pc-person" src="assets/profile-suit.png" alt="肖泽铭的正装肖像" draggable="false" decoding="async">
+              <figcaption><strong>肖泽铭</strong><span>数字媒体艺术</span></figcaption>
+            </figure>
+            <div class="pc-footer">
+              <button class="pc-copy" type="button" aria-label="复制邮箱 2309188019@qq.com">
+                <span class="pc-address">2309188019@qq.com</span>
+                <span class="pc-status" aria-live="polite">复制邮箱</span>
+              </button>
+              <a class="pc-contact" href="mailto:2309188019@qq.com" aria-label="给肖泽铭写邮件" title="给肖泽铭写邮件">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="5"/>
+                  <path d="m3 7 6.5 4.5a4.5 4.5 0 0 0 5 0L21 7"/>
+                </svg>
+                <span lang="en">Contact</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-text">
+        <p class="kicker" data-rise>Profile</p>
+        <h2 data-rise>肖泽铭 <span lang="en">Xiao Zeming</span></h2>
+        <div class="bio" data-rise>
+          <h3 id="bio">个人介绍</h3>
+          <p>我在广东科技学院学习数字媒体艺术，喜欢用三维场景和动态影像讲故事。专业学习涵盖分镜设计、建模、布光、剪辑、合成与调色。工作中，我习惯先明确需求，及时沟通进度，并根据反馈打磨细节。</p>
+        </div>
+        <div class="resume" data-rise>
+          <h3 id="resume">教育经历</h3>
+          <dl>
+            <div><dt>教育背景</dt><dd>广东科技学院 · 数字媒体艺术本科在读</dd></div>
+            <div><dt>在校时间</dt><dd>2023.09 — 2027.06（预计）</dd></div>
+            <div><dt>创作方向</dt><dd>三维制作、影视后期与交互设计</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 各章的作品图或视频放入 work-slot，说明放入 work-notes。作品位留空时仅显示章节装饰图案。 -->
+  <section id="interaction" class="chapter" data-sheet="3" style="--tone:158 195 255" aria-labelledby="interaction-title" inert hidden>
+    <div class="project-gallery" role="group" aria-roledescription="轮播" aria-label="交互项目">
+      <header data-rise>
+        <p class="kicker">Interaction Design</p>
+        <h2 id="interaction-title">交互项目制作</h2>
+      </header>
+      <div class="project-stage" data-rise>
+        <canvas tabindex="0" aria-label="左右拖动或按左右方向键切换作品，点击或按回车查看大图，按 Escape 返回" aria-describedby="project-name">交互作品画廊</canvas>
+        <div class="project-focus" aria-hidden="true" hidden>
+          <div class="project-still"></div>
+          <video class="project-motion" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+        </div>
+      </div>
+      <article class="bridge-story" data-story="sai-van" aria-labelledby="bridge-title" data-scrollable inert>
+        <div class="bridge-content">
+          <div class="bridge-demos">
+            <figure class="bridge-film" aria-label="演示一 · 手势绘画">
+              <video controls playsinline muted loop preload="none" aria-label="演示一，手势绘画"
+                poster="assets/interaction/sai-van/painting.jpg" src="assets/interaction/sai-van/painting.mp4"></video>
+            </figure>
+            <figure class="bridge-film" aria-label="演示二 · 粒子桥与桥梁导览">
+              <video controls playsinline muted loop preload="none" aria-label="演示二，粒子桥与桥梁导览"
+                poster="assets/interaction/sai-van/bridge.jpg" src="assets/interaction/sai-van/demo-2.mp4"></video>
+            </figure>
+          </div>
+          <div class="bridge-copy">
+            <h3 id="bridge-title">桥上潮生 <span lang="en">Tides at Sai Van</span></h3>
+            <p>我用 TouchDesigner 把澳门西湾大桥的油画和三维模型变成了可以用手势操控的粒子。挥动手掌，画里的蓝色海水和金色桥身随指尖散开，又聚回原画。转动模型，可以从不同角度看清桥塔和双层桥面。捏合手指，桥身化作粒子球，转动它就能探索澳门的四座跨海大桥。</p>
+          </div>
+        </div>
+      </article>
+      <article class="bridge-story" data-story="iteration" aria-labelledby="iteration-title" data-scrollable inert>
+        <div class="bridge-content">
+          <div class="bridge-demos">
+            <figure class="bridge-film" aria-label="演示三 · 手势操作实录">
+              <video controls playsinline muted loop preload="none" aria-label="演示三，手势操作实录" data-start="9"
+                poster="assets/interaction/iteration/demo-3.jpg" src="assets/interaction/iteration/demo-3.mp4"></video>
+            </figure>
+            <figure class="bridge-film" aria-label="演示四 · 环地展厅与火箭回收">
+              <video controls playsinline muted loop preload="none" aria-label="演示四，环地展厅与火箭回收" data-start="5"
+                poster="assets/interaction/iteration/demo-4.jpg" src="assets/interaction/iteration/demo-4.mp4"></video>
+            </figure>
+          </div>
+          <div class="bridge-copy">
+            <h3 id="iteration-title">迂回 <span lang="en">Iteration</span></h3>
+            <p>在《迂回》中，观众用手势点亮中国航天七十年间的关键节点，在环地展厅里近看东方红一号、玉兔号月球车和中国空间站。火箭回收时，左手控制下降速度，右手调整位置和姿态。着陆失败后，双手握拳就能重试。火箭回到起点，计时却不会归零。</p>
+          </div>
+        </div>
+      </article>
+      <article class="bridge-story other-works" data-story="other" aria-label="其他作品" data-scrollable inert>
+        <div class="bridge-content other-grid">
+          <figure>
+            <figcaption><span>01</span>材质制作</figcaption>
+            <button type="button" class="material-preview" aria-haspopup="dialog" aria-label="放大查看材质制作截图">
+              <img src="assets/interaction/other/material.png" alt="TouchDesigner 中的材质节点、灰色曲面和紫色材质预览" decoding="async">
+              <span>查看大图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+            </button>
+          </figure>
+          <figure>
+            <figcaption><span>02</span>交互海报制作</figcaption>
+            <div class="bridge-film">
+              <video controls playsinline muted loop preload="none" aria-label="交互海报制作"
+                poster="assets/interaction/other/poster-2.jpg" src="assets/interaction/other/poster-2.mp4"></video>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span>03</span>海报制作</figcaption>
+            <div class="bridge-film">
+              <video controls playsinline muted loop preload="none" aria-label="海报制作"
+                poster="assets/interaction/other/poster-3.jpg" src="assets/interaction/other/poster-3.mp4"></video>
+            </div>
+          </figure>
+        </div>
+        <dialog class="material-view" aria-label="材质制作大图">
+          <img src="assets/interaction/other/material.png" alt="TouchDesigner 材质制作界面">
+          <form method="dialog"><button type="submit" aria-label="关闭大图" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </dialog>
+      </article>
+      <template id="bridge-controls">
+        <div class="film-controls">
+          <button type="button" data-film="play" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-mark" d="M6 4L20 12L6 20Z"/><path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+          <input type="range" min="0" max="1" step="0.01" value="0" aria-label="视频进度">
+          <span class="film-time">0:00 / 0:00</span>
+          <button type="button" data-film="sound" aria-label="开启声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted-mark" d="m16 9 6 6m0-6-6 6"/><path class="audio-mark" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+          <button type="button" data-film="full" aria-label="全屏查看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+        </div>
+      </template>
+      <div class="project-caption" data-rise>
+        <button type="button" data-skip="-1" aria-label="上一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="project-info" aria-expanded="false" aria-live="polite" aria-atomic="true">
+          <strong id="project-name"></strong>
+          <span class="project-number"></span>
+        </button>
+        <button type="button" data-skip="1" aria-label="下一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <p class="project-detail"></p>
+      </div>
+      <button type="button" class="project-close" aria-label="返回作品轮播" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </section>
+  <section id="unity" class="chapter" data-sheet="4" style="--tone:244 203 142" aria-labelledby="unity-title" inert hidden>
+    <div class="ut-sky" aria-hidden="true">
+      <div class="ut-city"></div>
+      <div class="ut-moon"></div>
+      <div class="ut-lights"></div>
+    </div>
+    <div class="ut-layout">
+      <div class="ut-intro">
+        <p class="kicker" data-rise>Unity Development</p>
+        <div class="ut-heading" data-rise>
+          <h2 id="unity-title"><span>Unity 开发制作 · 忆往盛唐</span></h2>
+          <span class="ut-seal" aria-hidden="true">漫游</span>
+        </div>
+        <p class="ut-line" data-rise>从一扇木门，到一湖灯火</p>
+        <p class="ut-summary" data-rise>一场以唐代文化为主题的第一人称漫游。推门入馆，走近佛像与器物，坐在雨廊下欣赏《唐人宫乐图》，再驾一叶小舟，从湖上回望灯火中的楼阁。</p>
+        <div class="ut-actions" data-rise>
+          <button type="button" class="ut-watch" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4a1.4 1.4 0 0 1 2.1-1.2l14 8a1.4 1.4 0 0 1 0 2.4l-14 8A1.4 1.4 0 0 1 5 20Z"/></svg>
+            观看演示 <small>02:58</small>
+          </button>
+          <button type="button" class="ut-archive" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+            制作过程
+          </button>
+        </div>
+      </div>
+      <div class="ut-route" role="group" aria-label="按场景观看演示">
+        <button type="button" class="ut-stop" data-scene="0" data-rise aria-haspopup="dialog" aria-label="观看博物馆片段">
+          <span class="ut-vista"><img src="assets/unity/museum.png" alt="" loading="lazy"></span>
+          <span class="ut-number">01</span><strong>博物馆</strong><span class="ut-sub">探索与认知</span>
+          <span class="ut-play" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="ut-stop" data-scene="1" data-rise aria-haspopup="dialog" aria-label="观看雨中庭院片段">
+          <span class="ut-vista"><img src="assets/unity/painting.png" alt="" loading="lazy"></span>
+          <span class="ut-number">02</span><strong>雨中庭院</strong><span class="ut-sub">停留与观赏</span>
+          <span class="ut-play" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="ut-stop" data-scene="2" data-rise aria-haspopup="dialog" aria-label="观看盛唐夜景片段">
+          <span class="ut-vista"><img src="assets/unity/night.png" alt="" loading="lazy"></span>
+          <span class="ut-number">03</span><strong>盛唐夜景</strong><span class="ut-sub">漫游与体验</span>
+          <span class="ut-play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <dialog class="ut-view" aria-label="忆往盛唐项目展示">
+      <div class="ut-bar">
+        <strong>忆往盛唐</strong>
+        <button type="button" data-mode="tour" aria-pressed="true">漫游演示</button>
+        <button type="button" data-mode="album" aria-pressed="false">制作过程</button>
+        <button type="button" class="ut-close" autofocus aria-label="关闭展示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="ut-viewbody">
+        <video class="ut-film" playsinline controls preload="none" src="assets/unity/tour.mp4" aria-label="忆往盛唐实机演示"></video>
+        <button type="button" class="ut-photo" aria-label="放大制作截图" aria-expanded="false" hidden>
+          <img alt="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <div class="ut-info">
+          <div class="ut-caption" aria-live="polite" aria-atomic="true">
+            <p class="kicker"></p><h3></h3><p class="ut-detail"></p>
+          </div>
+          <div class="ut-jumps" role="group" aria-label="跳转到场景"></div>
+          <div class="ut-paging" hidden>
+            <button type="button" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+            <div class="ut-meter"></div>
+            <button type="button" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </section>
+  <section id="editing" class="chapter" data-sheet="5" style="--tone:255 170 140" aria-labelledby="editing-title" inert hidden>
+    <video class="edit-backdrop" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+      poster="assets/editing/standby.jpg" src="assets/editing/background.mp4"></video>
+    <div class="edit-layout">
+      <div class="edit-lead">
+        <div class="edit-heading">
+          <p class="kicker" data-rise>Editing &amp; Compositing</p>
+          <h2 id="editing-title" data-rise>数字剪辑<br>与视频合成</h2>
+          <p class="edit-tools" data-rise>
+            <span><b aria-hidden="true">Pr</b>Premiere Pro</span>
+            <span><b aria-hidden="true">Ae</b>After Effects</span>
+          </p>
+        </div>
+        <figure class="edit-art" data-rise aria-hidden="true">
+          <div class="work-slot"></div>
+          <canvas data-cover="editing"></canvas>
+        </figure>
+      </div>
+      <div class="edit-desk" data-rise>
+        <div class="edit-tabs" role="tablist" aria-label="后期制作能力">
+          <button type="button" id="cut-tab" role="tab" aria-selected="true" aria-controls="cut-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.6" cy="5.6" r="3.15"/><circle cx="5.6" cy="18.4" r="3.15"/><path d="m8 8 13 12.3M8 16 21 3.7"/></svg>
+            剪辑
+          </button>
+          <button type="button" id="comp-tab" role="tab" aria-selected="false" aria-controls="comp-panel" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5.5L12 13 2 7.5Z M2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>
+            合成
+          </button>
+          <button type="button" id="motion-tab" role="tab" aria-selected="false" aria-controls="motion-panel" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15C4 7 11 4 17 6M4 15v-9M17 6h5"/><rect x="2" y="15" width="4" height="4" rx=".5"/><rect x="17" y="4" width="4" height="4" rx=".5"/><circle cx="4" cy="4.5" r="1.5"/><path d="M7 20c6 0 11-3 12-9"/></svg>
+            动效与包装
+          </button>
+        </div>
+        <div class="edit-readout">
+          <article id="cut-panel" role="tabpanel" aria-labelledby="cut-tab" tabindex="0" data-scrollable>
+            <h3>把素材变成叙事</h3>
+            <p>在 PR 里，我熟悉从素材整理、多机位同步、代理剪辑到粗剪、精剪的完整流程，能根据内容和平台节奏把控叙事结构，用嵌套序列管理复杂工程，配合 Lumetri 完成基础调色，用 Essential Sound 处理对白降噪与音量平衡，再按平台规范输出不同版本。</p>
+            <p>剪映则承担快节奏的短视频生产：口播成片、自动字幕、卡点与模板化出片，用来保证日常更新的产能。我的剪辑习惯是先定结构，再抠细节：节奏服务于情绪，该留白的地方不堆信息。</p>
+          </article>
+          <article id="comp-panel" role="tabpanel" aria-labelledby="comp-tab" tabindex="0" data-scrollable inert>
+            <h3>让画面里不存在的东西看起来像拍到的</h3>
+            <p>在 AE 里，我能独立完成绿幕抠像（Keylight）、Roto 笔刷与遮罩、Mocha 平面跟踪与稳定、镜头匹配等基础合成工作，也处理多元素叠层、2.5D 场景搭建、光影与颗粒融合、景深与色彩匹配这类“看不出来”的细节，让合成素材和实拍画面接得上。</p>
+            <p>素材交接上熟悉多通道与 EXR 流程，也了解色彩管理的基本规范。</p>
+          </article>
+          <article id="motion-panel" role="tabpanel" aria-labelledby="motion-tab" tabindex="0" data-scrollable inert>
+            <h3>动效<span>｜</span>让画面自己会说话</h3>
+            <p>我掌握关键帧与曲线调节（缓入缓出、回弹、超调）、表达式与时间重映射，能完成图形动画、文字排版动画、Logo 演绎、信息图与数据可视化。做动效时我遵循运动规律：预备、动作、跟随、回弹，并让节奏跟音乐节拍对齐。同时习惯把常用动效封装成 MOGRT 模板交回 PR，让不会 AE 的同事也能直接改字改色。</p>
+            <h3>栏目包装<span>｜</span>把零散的视觉做成一套体系</h3>
+            <p>我能独立完成一档栏目或一个账号的视觉包装：片头片尾、转场包、字幕条与人名条、角标、下三分之一、Endpage，以及字号层级、安全框、色彩与字体规范等版式规则。包装不只做“一条片子”，更要做一套可复用的组件库；通过预设、模板和素材归档，把每次改版的周期压到最短。输出端熟悉横屏 16:9、竖屏 9:16、方形等多版本适配，以及各平台的时长与码率要求。</p>
+          </article>
+        </div>
+        <div class="edit-timeline" role="group" aria-label="背景视频时间轴">
+          <div class="edit-transport">
+            <span class="edit-tc" aria-hidden="true">00:00:00:00</span>
+            <div class="edit-buttons">
+              <button type="button" data-frame="-1" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16m14-15L8 12l11 7Z"/></svg></button>
+              <button type="button" class="edit-play" aria-label="播放背景视频" title="播放背景视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="run-icon" d="M6 3.8v16.4L20 12Z"/><path class="stop-icon" d="M5.5 4h4.2v16H5.5zM14.3 4h4.2v16h-4.2z"/></svg></button>
+              <button type="button" data-frame="1" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M5 5l11 7-11 7Z"/></svg></button>
+            </div>
+            <span class="edit-fps">25 FPS</span>
+          </div>
+          <div class="edit-tracks">
+            <span class="edit-track-id" aria-hidden="true">V2</span>
+            <span class="edit-track-id" aria-hidden="true">V1</span>
+            <div class="edit-strip">
+              <div class="edit-ruler" aria-hidden="true"></div>
+              <div class="edit-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="edit-frames" aria-hidden="true"></div>
+              <div class="edit-head" aria-hidden="true"></div>
+              <input type="range" aria-label="背景视频进度" min="0" max="3517" value="0" step="1">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="model" class="chapter" data-sheet="6" style="--tone:203 189 255" aria-labelledby="model-title" inert hidden>
+    <div class="spread">
+      <div class="chapter-copy">
+        <p class="kicker" data-rise>Modeling &amp; Rendering</p>
+        <h2 id="model-title" data-rise>三维建模<br>与渲染</h2>
+        <p class="tools" data-rise>Blender　/　Cinema 4D</p>
+        <div class="work-notes" data-rise></div>
+      </div>
+      <figure class="model-wall" data-rise aria-label="三维作品墙，点击放大，再次点击收起">
+        <div class="wall-stage">
+          <div class="wall-plane"></div>
+        </div>
+        <div class="wall-focus" hidden>
+          <div class="wall-frame">
+            <img class="wall-photo" alt="" hidden>
+            <div class="bridge-film" data-clip="8" hidden>
+              <video playsinline muted loop preload="none" poster="assets/model/thumb-8.jpg" src="assets/model/8.mp4" aria-label="频道包装小动画"></video>
+            </div>
+            <div class="bridge-film" data-clip="12" hidden>
+              <video playsinline muted loop preload="none" poster="assets/model/thumb-12.jpg" src="assets/model/12.mp4" aria-label="破墙而出"></video>
+            </div>
+            <button type="button" class="wall-close" aria-label="返回三维作品墙">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+            </button>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section id="grading" class="chapter" data-sheet="7" style="--tone:255 156 194" aria-labelledby="grading-title" inert hidden>
+    <div class="spread">
+      <div class="chapter-copy">
+        <p class="kicker" data-rise>Color Grading &amp; Digital Art</p>
+        <h2 id="grading-title" data-rise>数字调色<br>与数字创作</h2>
+        <p class="tools" data-rise>色彩　/　光影<img class="resolve-icon" src="assets/grading/davinci-resolve.png" alt="DaVinci Resolve" width="256" height="256" draggable="false"></p>
+        <div class="work-notes" data-rise></div>
+      </div>
+      <figure class="plate grading-plate" data-rise aria-label="数字调色视频，点击前排播放，拖动换卡或点选后排卡片">
+        <div class="grading-deck">
+          <button type="button" class="grade-card" data-video="assets/grading/grade-1.mp4">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg><b>调色对比一</b><small>00:05</small></span>
+            <img draggable="false" src="assets/grading/grade-1.jpg" alt="">
+          </button>
+          <button type="button" class="grade-card" data-video="assets/grading/grade-2.mp4">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg><b>调色对比二</b><small>01:02</small></span>
+            <img draggable="false" src="assets/grading/grade-2.jpg" alt="">
+          </button>
+          <button type="button" class="grade-card" data-video="assets/grading/grade-3.mp4">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg><b>调色对比三</b><small>00:06</small></span>
+            <img draggable="false" src="assets/grading/grade-3.jpg" alt="">
+          </button>
+          <button type="button" class="grade-card" data-video="assets/grading/grade-4.mp4">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg><b>调色对比四</b><small>00:10</small></span>
+            <img draggable="false" src="assets/grading/grade-4.jpg" alt="">
+          </button>
+          <button type="button" class="grade-card" data-video="assets/grading/grade-5.mp4">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg><b>调色对比五</b><small>01:55</small></span>
+            <img draggable="false" src="assets/grading/grade-5.jpg" alt="">
+          </button>
+        </div>
+        <dialog class="grade-viewer" aria-labelledby="grade-title">
+          <div class="grade-screen">
+            <div class="grade-bar">
+              <strong id="grade-title"></strong>
+              <button type="button" aria-label="关闭视频" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+              </button>
+            </div>
+            <video playsinline controls preload="none" aria-labelledby="grade-title"></video>
+            <p hidden role="alert">视频未能加载，请检查网站中的视频文件。</p>
+          </div>
+        </dialog>
+      </figure>
+    </div>
+  </section>
+  <section id="ai" class="chapter" data-sheet="8" style="--tone:199 166 255" aria-labelledby="ai-title" inert hidden>
+    <div class="ai-layout">
+      <div class="ai-lead" data-rise>
+        <p class="kicker" lang="en">AI in Practice</p>
+        <h2 id="ai-title">AI 的使用</h2>
+        <p class="ai-intro" lang="en">Driven by creativity, <span>empowered by AI,</span> exploring the possibilities of art, <span>design and technology.</span></p>
+      </div>
+      <div class="ai-models" data-rise role="group" aria-roledescription="轮播" aria-label="常用 AI 工具">
+        <div class="ai-orbit" aria-label="左右拖动或按左右键切换，点击图标可将它转到正面" role="group">
+            <button type="button" class="ai-card"><img src="assets/ai/chatgpt.svg" alt="ChatGPT" draggable="false"></button>
+            <button type="button" class="ai-card"><img src="assets/ai/grok.svg" alt="Grok" draggable="false"></button>
+            <button type="button" class="ai-card"><img src="assets/ai/gemini.svg" alt="Gemini" draggable="false"></button>
+            <button type="button" class="ai-card"><img src="assets/ai/deepseek.svg" alt="DeepSeek" draggable="false"></button>
+            <button type="button" class="ai-card"><img src="assets/ai/kimi.svg" alt="Kimi" draggable="false"></button>
+        </div>
+        <div class="ai-caption">
+          <button type="button" aria-label="上一个 AI 工具" data-tool-step="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span lang="en">ChatGPT</span>
+          <button type="button" aria-label="下一个 AI 工具" data-tool-step="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="ai-picker" data-rise>
+        <div class="ai-wheel" role="group" aria-label="AI 应用方向，上下滚动、拖动或按方向键浏览，点击或按回车查看详情">
+          <svg class="ai-dial" viewBox="0 -360 100 720" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="ai-rows">
+            <button type="button" class="ai-option" data-index="0" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">01</span>
+              <span class="ai-label">AI 创意策划</span>
+              <span class="ai-english" lang="en">Creative Planning</span>
+              <span class="ai-body" hidden>我能够利用 AI 进行创意发散、头脑风暴、概念构建与叙事策划，将抽象的想法转化为具有明确主题、视觉方向和执行逻辑的创作方案。同时能够借助 AI 分析不同设计方向的可行性，完善项目的整体结构与创意表达。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="1" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">02</span>
+              <span class="ai-label">AI 视觉创作</span>
+              <span class="ai-english" lang="en">Visual Creation</span>
+              <span class="ai-body" hidden>我能够利用生成式 AI 进行概念设计、角色设计、场景构建、产品效果图及视觉素材创作。通过提示词编写、参考图控制、风格探索与多轮迭代，对画面构图、光影、色彩、材质及空间关系进行调整，实现符合项目需求的视觉表达。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="2" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">03</span>
+              <span class="ai-label">AI 影视制作</span>
+              <span class="ai-english" lang="en">Film &amp; Video Production</span>
+              <span class="ai-body" hidden>我能够将 AI 应用于影视创作的前期策划与后期制作辅助，包括脚本编写、分镜设计、镜头语言规划、转场构思及剪辑节奏设计。结合 Premiere Pro、After Effects 等专业软件，将 AI 生成的视觉素材与传统影视制作流程相结合，完成具有叙事性和视觉表现力的影像作品。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="3" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">04</span>
+              <span class="ai-label">AI 三维设计</span>
+              <span class="ai-english" lang="en">3D Design</span>
+              <span class="ai-body" hidden>我能够结合 Blender、Cinema 4D 等三维软件，利用 AI 辅助完成模型构思、建模参考、脚本生成、材质设计、场景搭建及渲染方案制定。同时探索通过 AI 智能体执行三维软件中的重复性操作与程序化建模任务，提高三维创作效率。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="4" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">05</span>
+              <span class="ai-label">AI 创意编程</span>
+              <span class="ai-english" lang="en">Creative Coding</span>
+              <span class="ai-body" hidden>我能够通过自然语言描述设计需求，借助 AI 完成代码编写、功能实现、错误分析与程序调试。将编程技术应用于动态视觉、粒子系统、动画控制及交互逻辑设计，使原本停留在视觉概念阶段的创意具备实际运行能力。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="5" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">06</span>
+              <span class="ai-label">AI 数字交互设计</span>
+              <span class="ai-english" lang="en">Interactive Design</span>
+              <span class="ai-body" hidden>我能够结合 TouchDesigner、MediaPipe 等技术，利用 AI 辅助手势识别、体感交互、实时图像处理、粒子系统及动态视觉反馈的开发。通过建立用户行为与视觉内容之间的联系，创造具有实时响应能力、沉浸感与参与感的数字交互体验。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="6" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">07</span>
+              <span class="ai-label">AI 网页设计与开发</span>
+              <span class="ai-english" lang="en">Web Design &amp; Development</span>
+              <span class="ai-body" hidden>我能够利用 AI 辅助完成网页信息架构、界面布局、视觉风格设计及前端代码开发，并进一步探索三维网页、鼠标交互、动态转场、玻璃材质与空间视差等视觉效果，将个人设计理念转化为具有交互性和视觉表现力的网页体验。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="7" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">08</span>
+              <span class="ai-label">AI 智能硬件与实体交互</span>
+              <span class="ai-english" lang="en">Physical Computing</span>
+              <span class="ai-body" hidden>我能够利用 AI 辅助完成 micro:bit 等可编程硬件的程序开发、LED 灯光控制与交互逻辑设计。通过软硬件结合的方式，将数字创意延伸至实体空间，实现灯光变化、行为触发及装置反馈等功能，探索数字艺术与实体媒介之间的融合。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="8" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">09</span>
+              <span class="ai-label">AI 音视频辅助创作</span>
+              <span class="ai-english" lang="en">Audiovisual Creation</span>
+              <span class="ai-body" hidden>我能够利用 AI 辅助完成配音文案编写、声音风格规划、音效设计、音频素材筛选及音画节奏分析。根据不同场景的情绪、叙事结构与视觉变化，规划相应的声音表现方式，提升作品的整体氛围、叙事感染力与沉浸体验。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="9" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">10</span>
+              <span class="ai-label">AI 智能体与软件协同</span>
+              <span class="ai-english" lang="en">AI Agents &amp; Software Integration</span>
+              <span class="ai-body" hidden>我能够使用 Codex 等 AI 智能体辅助项目开发、文件管理、代码执行及工程调试，并持续探索 MCP 协议与 Blender、After Effects、Premiere Pro 等专业软件的连接方式。通过自然语言下达任务，使 AI 参与具体的软件操作与项目执行，逐步实现创作流程的自动化。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="10" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">11</span>
+              <span class="ai-label">AI 研究与信息分析</span>
+              <span class="ai-english" lang="en">Research &amp; Analysis</span>
+              <span class="ai-body" hidden>我能够利用 AI 进行资料检索、文献整理、案例分析、技术调研及信息归纳，对大量复杂信息进行结构化处理。结合原始资料核验与个人判断，提取具有实际价值的内容，为项目策划、设计决策、技术选型及学术研究提供支持。</span>
+            </button>
+            <button type="button" class="ai-option" data-index="11" aria-haspopup="dialog" aria-controls="ai-detail">
+              <span class="ai-number">12</span>
+              <span class="ai-label">AI 工作流构建</span>
+              <span class="ai-english" lang="en">AI Workflow Design</span>
+              <span class="ai-body" hidden>我能够根据项目需求，将不同 AI 模型、智能体、专业设计软件与技术工具进行组合，建立多阶段的创作工作流。通过任务拆解、工具分配、结果验证与持续优化，衔接创意生成、视觉制作、技术实现及最终输出等环节，提高个人独立完成复杂项目的能力。</span>
+            </button>
+          </div>
+          <span class="sr-only" role="status" aria-atomic="true"></span>
+        </div>
+        <div class="ai-detail" id="ai-detail" role="dialog" aria-labelledby="ai-detail-title" aria-describedby="ai-detail-body" hidden>
+          <div class="ai-paper" data-scrollable>
+            <button type="button" class="ai-dismiss" aria-label="关闭介绍"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+            <div class="ai-detail-top"><span></span><span lang="en"></span></div>
+            <h3 id="ai-detail-title"></h3>
+            <p id="ai-detail-body"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="finale" class="chapter" data-sheet="9" aria-labelledby="finale-title" inert hidden>
+    <div class="finale-scene" aria-hidden="true">
+      <div class="finale-landscape"></div>
+      <canvas class="finale-sky"></canvas>
+    </div>
+    <div class="finale-credit">
+      <p class="finale-byline"><span>肖泽铭</span><i></i><span lang="en">Xiao Zeming</span></p>
+      <h2 id="finale-title" lang="en"><span>Thank You</span><canvas class="finale-ink" aria-hidden="true"></canvas></h2>
+      <p class="finale-note">感谢观看，期待与你一起创作。</p>
+      <div class="finale-contact">
+        <a href="mailto:2309188019@qq.com" title="给肖泽铭写邮件">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6.5 7.5 5.7a2.45 2.45 0 0 0 3 0L21 6.5"/></svg>
+          <span>2309188019@qq.com</span>
+        </a>
+        <button type="button" class="finale-copy" aria-label="复制邮箱" title="复制邮箱">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12.5" height="13" rx="2.5"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5.5A2.5 2.5 0 0 0 3 5.5V14a2 2 0 0 0 2 2h.3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6"/></svg>
+        </button>
+        <span class="finale-status" role="status"></span>
+      </div>
+      <div class="finale-numbers" role="group" aria-label="手机号和微信号">
+        <button type="button" class="finale-number" title="复制手机号">
+          <span class="finale-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3l2.2 5.4-2.4 2.1a15.6 15.6 0 0 0 5.7 5.7l2.1-2.4L21 16v3a2.2 2.2 0 0 1-2.4 2C10.3 20 4 13.7 3 5.4A2.2 2.2 0 0 1 5 3Z"/></svg>
+            <span role="status">手机号</span>
+          </span>
+          <span class="finale-value">13531710685</span>
+        </button>
+        <button type="button" class="finale-number" title="复制微信号">
+          <span class="finale-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M16.9 8C16 5 12.8 3 9 3 4.6 3 1 5.9 1 9.6c0 2 1.1 3.8 3 5l-.7 2.6 3.1-1.5c.7.2 1.5.4 2.4.4-.2-.6-.3-1.2-.3-1.8 0-3.6 3.5-6.4 7.7-6.4l.7.1ZM7.3 7.8a1.1 1.1 0 1 0-2.2 0 1.1 1.1 0 1 0 2.2 0Zm5.4 0a1.1 1.1 0 1 0-2.2 0 1.1 1.1 0 1 0 2.2 0Z"/><path d="M23 14.4c0-3-3-5.4-6.6-5.4s-6.6 2.4-6.6 5.4 3 5.5 6.6 5.5c.7 0 1.4-.1 2-.3l2.6 1.3-.6-2.2c1.6-1 2.6-2.5 2.6-4.3Zm-7.9-1.6a1 1 0 1 0-2 0 1 1 0 1 0 2 0Zm4.6 0a1 1 0 1 0-2 0 1 1 0 1 0 2 0Z"/></svg>
+            <span role="status">微信号</span>
+          </span>
+          <span class="finale-value">13531710685</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="edge-blur upper" aria-hidden="true"></div>
+  <div class="edge-blur lower" aria-hidden="true"></div>
+  <div class="page-controls" role="group" aria-label="翻页" hidden>
+    <div class="folio" aria-hidden="true"><b>01</b><i></i>09</div>
+    <div class="directions">
+      <button type="button" data-step="-1" aria-label="上一页" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </button>
+      <button type="button" data-step="1" aria-label="下一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </button>
+      <button type="button" class="finale-home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.6 7M4 3v7h7"/></svg>
+        回到首页
+      </button>
+    </div>
+    <span class="sr-only" role="status" aria-atomic="true"></span>
+  </div>
+</main>
+  <canvas id="swarm" aria-hidden="true" hidden></canvas>
+</body>
+</html>

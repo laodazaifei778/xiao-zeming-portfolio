@@ -1,0 +1,205 @@
+#grading .tools { position: relative; }
+#grading .resolve-icon {
+  position: absolute;
+  top: 0;
+  left: 49%;
+  transform: translateX(-50%);
+  width: min(35%, 18.5vh, 224px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #grading .resolve-icon {
+    width: min(16vw, 8vh);
+    left: 9.5em;
+    top: -.4em;
+    transform: none;
+  }
+}
+
+/* The stage is scaled as one piece so gaps, depth and image framing stay in proportion. */
+#grading .grading-plate {
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+.grading-deck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  height: 301px;
+  margin: -150.5px 0 0 -230px;
+  transform: scale(var(--fit, 0)) translate(-60px, 80px);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.grade-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 6px 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 42px minmax(0, 1fr);
+  background: linear-gradient(#3a3644, #27242f);
+  border: 1px solid #ffffff17;
+  border-radius: 18px;
+  color: #f6f5fa;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 30px 60px -24px #000c, 0 10px 24px -12px #0009;
+  text-align: left;
+  font: 600 14px/1.1 Arial, var(--sans);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: pinch-zoom;
+  overflow: hidden;
+  appearance: none;
+}
+.grade-card[aria-current] { cursor: grab; }
+.grade-card:active { cursor: grabbing; }
+.grade-card:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+.grade-card > * { pointer-events: none; }
+.grade-card span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-left: 5px;
+  font-size: var(--label, 14px);
+}
+.grade-card small {
+  margin: 0 10px 0 auto;
+  font: 400 .87em/1 var(--mono);
+  color: #dedbe7;
+}
+.grade-card::before {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 42px;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  background: #09091191 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 3 21 12 6 21Z'/%3E%3C/svg%3E") center / 18px no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s, background-color .2s;
+}
+.grade-card[aria-current]::before { opacity: 1; }
+.grade-card:hover::before { background-color: #281d40d6; }
+.grade-card svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #ffffff14;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.grade-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.grade-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #100e15;
+  opacity: var(--shade, 0);
+}
+@media (max-aspect-ratio: 1/1) {
+  #grading .grading-plate { width: 102%; }
+}
+
+.grade-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  color: var(--paper);
+  overflow: hidden;
+}
+.grade-viewer[open] { display: grid; place-items: center; }
+.grade-viewer::backdrop { background: transparent; }
+.grade-viewer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #040309d6;
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.grade-viewer.is-playing::before { opacity: 1; }
+.grade-screen {
+  position: relative;
+  width: min(92vw, calc((100vh - 132px) * 16 / 9), 1920px);
+  width: min(92vw, calc((100dvh - 132px) * 16 / 9), 1920px);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 0 24px 90px #0009, 0 0 0 1px #ffffff1f;
+}
+.grade-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  background: #000;
+  touch-action: manipulation;
+}
+.grade-bar {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 clamp(16px, 1.35vw, 23px)/1.35 var(--sans);
+  letter-spacing: .04em;
+  opacity: 0;
+  transition: opacity .12s;
+}
+.is-playing .grade-bar { opacity: 1; transition: opacity .18s .2s; }
+.grade-bar button {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  background: #171520b3;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+}
+.grade-bar button:hover, .grade-bar button:focus-visible { background: var(--violet); color: #100d16; }
+.grade-bar svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.grade-screen p { position: absolute; inset: 40% 6% auto; text-align: center; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .grade-screen { width: min(calc(100vw - 132px), 166dvh); }
+  .grade-bar { left: calc(100% + 8px); top: 0; width: auto; bottom: auto; }
+  .grade-bar strong { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grade-viewer::before, .grade-viewer .grade-bar, .grade-card::before { transition: none; }
+}

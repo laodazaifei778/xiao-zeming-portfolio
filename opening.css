@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020205;
+  color-scheme: dark;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(ellipse at 48% 47%, #100e12 0, #030307 60%, #010104 100%);
+}
+#scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(max(100vw, 177.68vh), 146vw, 212vh);
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+#art, #glass { position: absolute; inset: 0; width: 100%; height: 100%; }
+#art { display: block; opacity: 0; }
+#stage #glass[hidden] { display: none; }
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 941px;
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+#stage:is([data-phase="moving"],[data-phase="settled"]) #world { visibility: visible; }
+#stage[data-phase="settled"] { touch-action: pinch-zoom; }
+/* Above the moving scene, below the fixed navigation. */
+#swarm {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+#world > * { position: absolute; }
+#world canvas { display: block; }
+.plane {
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.plane > * { position: absolute; top: 0; left: 0; }
+.facet { transform-style: preserve-3d; }
+.facet .face { position: absolute; inset: 0; overflow: hidden; }
+.face > * { position: absolute; top: 0; left: 0; }
+.bevel {
+  transform-origin: 0 0;
+  background: linear-gradient(0deg, #dedbdaac, #5d66766c 11%, #10161fc9 37%, #52555f6b 78%, #fbf0e3cc);
+}
+.glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(116deg, transparent 25%, #efe0df15 39%, #fffaf77a 46%, #e8e8f129 47%, transparent 57%);
+  mix-blend-mode: screen;
+}
+.face .app-icon { filter: drop-shadow(1px 4px 6px #000); }
+#world .atmosphere {
+  inset: 0;
+  background: radial-gradient(ellipse 520px 380px at 48% 46%, #4b4440, #201e23 34%, #0a090f 69%, transparent);
+}
+#world .beam {
+  inset: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(39deg, transparent 34%, #efdac60b 39%, #ffe3d42a 41.5%, #ffefde0a 43%, #ffe6dd21 47%, transparent 53%);
+  mask-image: radial-gradient(ellipse 590px 680px at 38% 10%, black 2%, transparent 96%);
+  mask-size: 170% 100%;
+}
+#glass {
+  display: block;
+  cursor: url("assets/hammer.svg") 7 25, pointer;
+  touch-action: manipulation;
+  outline: none;
+  background: radial-gradient(ellipse at 45% 46%, #403d41, #12141a 69%, #08090f);
+}
+#hammer {
+  position: absolute;
+  left: -7px;
+  top: -25px;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  visibility: hidden;
+  transform-origin: 7px 25px;
+  filter: drop-shadow(0 2px 2px #000a);
+}
+#stage.has-hammer #glass { cursor: none; }
+#stage.has-hammer #hammer { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  #hammer { transition: rotate 180ms ease-out; }
+  #glass:active + #hammer { rotate: 19deg; transition-duration: 55ms; }
+}
+#stage[data-phase="moving"] #glass { cursor: default; background: transparent; }
+@media (max-aspect-ratio: 73/89) {
+  #scene { mask-image: linear-gradient(transparent, #000 12%, #000 87%, transparent); }
+}
+@media (min-aspect-ratio: 212/100) {
+  #scene { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+}
+@media (scripting: none) {
+  #glass { display: none; }
+  #art { opacity: 1; }
+}

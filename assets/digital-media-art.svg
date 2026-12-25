@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="44" viewBox="0 0 300 44" role="img" aria-labelledby="wordmark">
+  <title id="wordmark">Digital Media Art</title>
+  <g fill="#fff" fill-rule="evenodd">
+    <g id="digital">
+      <path d="M0 0H29L37 8V36L29 44H0ZM12 10V34H22L25 31V13L22 10Z"/>
+      <path d="M40 0H52V44H40Z"/>
+      <path d="M63 0H85L93 8V14H81V12L79 10H70L67 13V31L70 34H81V28H73V19H93V36L85 44H63L55 36V8Z"/>
+      <path d="M96 0H108V44H96Z"/>
+      <path d="M111 0H147L144 11H135V44H123V11H111Z"/>
+      <path d="M137 44L151 0H168L182 44H169L167 36H152L150 44ZM154.5 26H164.5L159.5 9Z"/>
+      <path d="M184 0H196V33H215V44H184Z"/>
+    </g>
+    <g id="media" transform="translate(222 0)">
+      <path d="M0 20V0H6L9.5 8.5L13 0H19V20H14V8.5L10.5 17H8.5L5 8.5V20Z"/>
+      <path d="M21 0H34V4.5H26V8H33V12H26V15.5H34V20H21Z"/>
+      <path d="M36 0H47L51 4V16L47 20H36ZM41 4.5V15.5H44.5L46 14V6L44.5 4.5Z"/>
+      <path d="M53.5 0H58.5V20H53.5Z"/>
+      <path d="M60 20L66 0H72L78 20H72.5L71.7 16.5H66.3L65.5 20ZM67 12.5H71L69 5Z"/>
+    </g>
+    <g id="art" transform="translate(222 24)">
+      <path d="M0 20L7.5 0H15.5L23 20H17L15.8 16.5H7.2L6 20ZM8.7 12H14.3L11.5 4.5Z"/>
+      <path d="M29 20V0H46L50 4V10L46.5 13.5L51.5 20H44.5L40.5 14H34.5V20ZM34.5 4.5V9.5H43.5L44.5 8.5V5.5L43.5 4.5Z"/>
+      <path d="M56 0H78V5H70V20H64V5H56Z"/>
+    </g>
+  </g>
+</svg>

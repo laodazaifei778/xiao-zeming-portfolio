@@ -1,0 +1,149 @@
+/* The wall is clipped independently of its perspective, including in focus mode. */
+#model .chapter-copy { width: max-content; max-width: 100%; }
+.model-wall {
+  position: absolute;
+  inset: calc(var(--page-top) + 49px) 0 0 max(29vw, calc(50vw - 420px));
+  overflow: clip;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  --gap: clamp(9px,1.1vw,24px);
+  --radius: clamp(9px,.98vw,22px);
+}
+.model-wall [hidden] { display: none !important; }
+.wall-stage {
+  position: absolute;
+  inset: 0;
+  perspective: var(--perspective);
+  mask-image: linear-gradient(transparent, #000 23%, #000 68%, transparent 99%),
+    linear-gradient(90deg, transparent, #000 12%, #000 94%, #0009);
+  mask-composite: intersect;
+  transition: opacity .32s ease;
+}
+.wall-plane {
+  position: absolute;
+  top: 46%;
+  left: 51%;
+  display: flex;
+  gap: var(--gap);
+  transform-style: preserve-3d;
+  transform: translateX(-50%) translateZ(var(--depth)) rotateX(var(--pitch,16deg)) rotateY(var(--yaw,-14deg));
+  transition: transform .55s cubic-bezier(.23,.67,.27,1);
+}
+.wall-lane {
+  position: relative;
+  width: var(--tile);
+  height: 0;
+  transform-style: preserve-3d;
+}
+.wall-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding-bottom: var(--gap);
+  transform-style: preserve-3d;
+}
+.model-wall button {
+  padding: 0;
+  appearance: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+.wall-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 200/132;
+  background: #0b0b0c;
+  border-radius: var(--radius);
+  transition: transform .32s ease, box-shadow .32s ease;
+}
+.wall-tile.tall { aspect-ratio: 1 / 1.03; }
+.wall-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: .66;
+  transition: opacity .32s ease;
+  pointer-events: none;
+}
+.wall-tile.clip::after {
+  content: "";
+  position: absolute;
+  bottom: 8%;
+  left: 7%;
+  width: clamp(23px, 2.1vw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffff7a;
+  background: #0808138c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4L20 12 7 20Z' fill='white'/%3E%3C/svg%3E") center/60% no-repeat;
+}
+@media (hover:hover) {
+  .wall-tile:hover { transform: translateZ(var(--lift)) scale(1.035); box-shadow: 0 15px 34px #000a; }
+  .wall-tile:hover img { opacity: 1; }
+}
+.model-wall button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.wall-tile:focus-visible img { opacity: 1; }
+.model-wall.showing .wall-stage { opacity: .19; }
+html[data-view="6"]:has(.model-wall.showing) #swarm { opacity: 0; }
+.wall-focus {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 3% calc(var(--page-base) + 48px);
+  cursor: zoom-out;
+}
+.wall-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #09090d;
+  box-shadow: 0 24px 68px #0009, 0 0 0 1px #ffffff26;
+}
+.wall-photo { width: 100%; height: 100%; display: block; object-fit: contain; }
+.model-wall .wall-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #080815aa;
+  border: 1px solid #ffffff59;
+  backdrop-filter: blur(10px);
+}
+.wall-close svg { width: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.model-wall .bridge-film:not(:fullscreen) video { cursor: zoom-out; }
+.model-wall .film-controls { cursor: auto; }
+.model-wall .film-controls button { display: grid; place-items: center; width: 34px; height: 38px; background: transparent; }
+.model-wall .film-controls svg { width: 18px; height: 18px; stroke-linecap: round; stroke-linejoin: round; }
+.model-wall .film-controls button:not([data-film="play"]) svg { stroke: currentColor; stroke-width: 1.65; fill: none; }
+@media (max-aspect-ratio:1/1) {
+  #model .spread { grid-template-columns: minmax(0, 1fr); }
+  .model-wall { position: relative; inset: auto; height: 100%; width: 100vw; justify-self: center; }
+  #model .chapter-copy { width: 100%; }
+  .wall-focus { padding: 0 3%; }
+  .wall-stage {
+    mask-image: linear-gradient(transparent,#000 17%,#000 80%,transparent);
+  }
+  .wall-plane { top: 49%; left: 48%; }
+  .wall-tile.clip::after { left: auto; right: 11%; }
+}
+@media (max-height:535px) and (orientation:landscape) {
+  .model-wall { inset-block-start: calc(var(--page-top) + 41px); }
+  .wall-focus { padding-bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-stage { overflow-y: auto; touch-action: pan-y pinch-zoom; mask-image: none; inset: 4% 4% 11%; }
+  .wall-plane { position: static; display: grid; grid-template-columns: repeat(var(--columns),1fr); transform: none; }
+  .wall-tile.tall { aspect-ratio: 200/132; }
+  .model-wall * { transition: none; }
+}
